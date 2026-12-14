@@ -36,7 +36,7 @@ ACTS = [
    "CURDEPTH cresce a cada consulta. Nenhuma mensagem se perde."),
   ("No console do IBM MQ (https://localhost:9443/ibmmq/console), abra a fila DEV.QUEUE.1 e mostre as mensagens retidas.",None,"As leituras JSON aparecem na fila."),
   ("Retome o conector.","curl -X PUT localhost:8083/connectors/ibmmq-iot-source/resume","O tópico iot-telemetry-2 recebe a rajada acumulada e a fila volta a zero.")],
- "A fila é o buffer da IDMZ. O consumidor volta e nada foi perdido.",""),
+ "A fila é o buffer da ZONA DMZ. O consumidor volta e nada foi perdido.",""),
 ("a4","Ato 4","Retenção e replay",5,"Mostrar retenção por tópico e reprocessamento sem tocar na fonte.",
  [("Ajuste a retenção do tópico para 7 dias.",
    "docker exec broker kafka-configs --bootstrap-server broker:29092 --entity-type topics --entity-name iot-telemetry --alter --add-config retention.ms=604800000",
@@ -158,15 +158,15 @@ doc = f'''<!DOCTYPE html>
 <section id="resumo"><h2>Resumo</h2>
 <div class="warn"><strong>Antes de prometer ao cliente</strong>
 <ul><li>O SQL do Flink ainda não foi validado na Cloud. Ensaie na véspera.</li>
-<li>As zonas ZONA IOT Local, IDMZ e IT são lógicas: tudo roda em uma rede Docker. Só o link para a Cloud é real.</li>
+<li>As zonas ZONA IOT Local, ZONA DMZ e IT são lógicas: tudo roda em uma rede Docker. Só o link para a Cloud é real.</li>
 <li>O broker local é único: não há demonstração de alta disponibilidade.</li>
 <li>A ponte MQTT → IBM MQ é um script próprio. O IBM MQ da demo não tem MQ Telemetry.</li>
 <li>Os conectores MQTT e IBM MQ são comerciais (trial de 30 dias).</li></ul></div></section>
 
 <section id="arq"><h2>Arquitetura</h2>
-<figure><svg viewBox="0 0 900 330" role="img" aria-label="Fluxo do simulador ao Flink na Cloud, passando por zonas ZONA IOT Local, IDMZ, IT e Cloud">
+<figure><svg viewBox="0 0 900 330" role="img" aria-label="Fluxo do simulador ao Flink na Cloud, passando por zonas ZONA IOT Local, ZONA DMZ, IT e Cloud">
 <g class="z"><rect x="8" y="8" width="170" height="314" rx="8" class="zo"/><text x="20" y="30" class="zl">OT</text>
-<rect x="190" y="8" width="190" height="314" rx="8" class="zi"/><text x="202" y="30" class="zl">IDMZ</text>
+<rect x="190" y="8" width="190" height="314" rx="8" class="zi"/><text x="202" y="30" class="zl">ZONA DMZ</text>
 <rect x="392" y="8" width="250" height="314" rx="8" class="zt"/><text x="404" y="30" class="zl">IT / data center</text>
 <rect x="654" y="8" width="238" height="314" rx="8" class="zc"/><text x="666" y="30" class="zl">Cloud</text></g>
 <g class="bx"><rect x="24" y="70" width="138" height="44" rx="6"/><text x="93" y="97" text-anchor="middle">Sensores simulados</text>

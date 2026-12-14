@@ -3,11 +3,11 @@ E = html.escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 R = [
-(1,"Distributed architecture by zones (OT, IDMZ, IT/DC, cloud)","P","1","Logical zones on a single Docker network; the cloud is real (Confluent Cloud, Azure)."),
+(1,"Distributed architecture by zones (OT, ZONA DMZ, IT/DC, cloud)","P","1","Logical zones on a single Docker network; the cloud is real (Confluent Cloud, Azure)."),
 (2,"Read-only mode for critical control systems","P","1","The flow is read/publish only; there is no write path. No access control enforces this on the simulated ZONA IOT Local."),
 (3,"OT command/write optional, segregated, disabled by default and approved","N","1","Not implemented. Talk track: no write connector to OT was created."),
 (4,"No direct access from corporate consumers to OT","P","1, 2","Consumers read from Kafka, IBM MQ and Cloud, never from the simulator/Mosquitto. No real firewall between zones."),
-(5,"Hybrid deployment (appliance/VM in ZONA IOT Local, containers/OpenShift in IDMZ/IT)","P","1, 7","Hybrid on-prem (Docker) + cloud demonstrated. OpenShift is not."),
+(5,"Hybrid deployment (appliance/VM in ZONA IOT Local, containers/OpenShift in ZONA DMZ/IT)","P","1, 7","Hybrid on-prem (Docker) + cloud demonstrated. OpenShift is not."),
 (6,"Incremental expansion by plant, area, line or use case","P","2","Sensors (--devices) and connectors can be added without redesign. Distinct plants are not demonstrated."),
 (7,"Real-time, near-real-time, batch, event and log ingestion, with per-source policy","P","2","Real-time/events only. Batch, logs and per-source frequency policies are not."),
 (8,"Last known value through a controlled cache","P","8","iot_last_value table in Flink on Cloud. Rehearse first: the SQL is not yet validated."),
@@ -25,7 +25,7 @@ R = [
 (20,"Kafka or equivalent for publish, consume, streaming, retention and reprocessing","D","2, 4","Kafka as the event backbone."),
 (21,"Event-based communication","D","2","Telemetry published as events."),
 (22,"Event-driven architecture (EDA)","D","2, 3","The whole flow is event-driven."),
-(23,"On-demand query (pull) and event receipt (push), mediated in IDMZ/IT","P","8","Push demonstrated. On-demand pull only as a SELECT on the last-value table."),
+(23,"On-demand query (pull) and event receipt (push), mediated in ZONA DMZ/IT","P","8","Push demonstrated. On-demand pull only as a SELECT on the last-value table."),
 (24,"Separate raw, treated, contextualized, aggregated, calculated and published data","P","8","Raw (iot-telemetry), treated (iot_telemetry_parsed) and last value. No contextualized or aggregated layers."),
 (25,"Preserve original payload and record transformations","P","2, 8","Original payload preserved in the raw topic. The SMT transformation is declared in the connector JSON; there is no audit record."),
 (26,"Standardize names, units, structures, hierarchies, types and metadata","P","8","Flink standardizes fields and types. No unit or hierarchy standardization."),
@@ -36,7 +36,7 @@ R = [
 (31,"Access approval workflow before provisioning","N","","Not covered."),
 (32,"Data lineage from source to consumption","N","","Not verified. Stream Lineage on Cloud depends on Stream Governance being enabled."),
 (33,"Audit trail of models, permissions, connectors, topics and schemas","N","","Not covered. Cloud audit logs exist but were not configured or shown."),
-(34,"Network segmentation OT/IDMZ/IT; zones and conduits","P","1","Logical segmentation only (Docker)."),
+(34,"Network segmentation OT/ZONA DMZ/IT; zones and conduits","P","1","Logical segmentation only (Docker)."),
 (35,"Block unauthorized traffic by default","N","","Not covered."),
 (36,"Strong authentication for users, applications, devices and brokers","P","7","Only on the link to Cloud (API key over TLS). MQTT anonymous, local Kafka without authentication."),
 (37,"Integration with AD, Entra ID, LDAP, SAML or OIDC","N","","Not covered."),
@@ -44,10 +44,10 @@ R = [
 (39,"Granular RBAC/ABAC by topic, asset, domain and classification","N","","Not covered in the local environment."),
 (40,"Encryption at rest and a vault for secrets","N","","Not covered. Secrets are in local files."),
 (41,"Access and change logs sent to SIEM/SOC","N","","Not covered."),
-(42,"Dedicated IDMZ components (control, inspection, filtering, cache, buffering)","P","1, 3","IBM MQ plays the intermediary and buffer role. No inspection or filtering."),
-(43,"Flow OT → IDMZ → IT; reverse only if approved","D","1, 7","Source-initiated link (OUTBOUND): Cloud does not initiate connections to the local network."),
-(44,"Dedicated brokers/gateways per zone, with independent policies","P","1","Mosquitto (OT), IBM MQ (IDMZ), Kafka (IT). Independent policies not configured."),
-(45,"IDMZ with cache, buffering and store-and-forward","D","3","The IBM MQ queue accumulates messages while the consumer is stopped."),
+(42,"Dedicated ZONA DMZ components (control, inspection, filtering, cache, buffering)","P","1, 3","IBM MQ plays the intermediary and buffer role. No inspection or filtering."),
+(43,"Flow OT → ZONA DMZ → IT; reverse only if approved","D","1, 7","Source-initiated link (OUTBOUND): Cloud does not initiate connections to the local network."),
+(44,"Dedicated brokers/gateways per zone, with independent policies","P","1","Mosquitto (OT), IBM MQ (ZONA DMZ), Kafka (IT). Independent policies not configured."),
+(45,"ZONA DMZ with cache, buffering and store-and-forward","D","3","The IBM MQ queue accumulates messages while the consumer is stopped."),
 (46,"High throughput (tags, events, topics, connections)","N","","No load test. The environment is for demonstration."),
 (47,"Low latency, priority and workload isolation","N","","Not covered."),
 (48,"Horizontal scalability, clustering, load balancing, no single point of failure","N","","Single broker. Answer in conversation/architecture."),
@@ -110,7 +110,7 @@ ACTS = [
    "CURDEPTH grows on each check. No message is lost."),
   ("In the IBM MQ console (https://localhost:9443/ibmmq/console), open the DEV.QUEUE.1 queue and show the retained messages.",None,"The JSON readings appear in the queue."),
   ("Resume the connector.","curl -X PUT localhost:8083/connectors/ibmmq-iot-source/resume","The iot-telemetry-2 topic receives the accumulated burst and the queue returns to zero.")],
- "The queue is the IDMZ buffer. The consumer comes back and nothing was lost."),
+ "The queue is the ZONA DMZ buffer. The consumer comes back and nothing was lost."),
 ("a4","Act 4","Retention and replay",5,"Show per-topic retention and reprocessing without touching the source.",
  [("Set the topic retention to 7 days.",
    "docker exec broker kafka-configs --bootstrap-server broker:29092 --entity-type topics --entity-name iot-telemetry --alter --add-config retention.ms=604800000",
@@ -212,9 +212,9 @@ css=open(os.path.join(HERE,"style.css")).read()
 js=open(os.path.join(HERE,"app.js")).read()
 
 # o diagrama é reaproveitado do build.py (mesmos rótulos, traduzidos abaixo)
-svg='''<svg viewBox="0 0 900 330" role="img" aria-label="Flow from the simulator to Flink in the Cloud, across ZONA IOT Local, IDMZ, IT and Cloud zones">
+svg='''<svg viewBox="0 0 900 330" role="img" aria-label="Flow from the simulator to Flink in the Cloud, across ZONA IOT Local, ZONA DMZ, IT and Cloud zones">
 <g class="z"><rect x="8" y="8" width="170" height="314" rx="8" class="zo"/><text x="20" y="30" class="zl">OT</text>
-<rect x="190" y="8" width="190" height="314" rx="8" class="zi"/><text x="202" y="30" class="zl">IDMZ</text>
+<rect x="190" y="8" width="190" height="314" rx="8" class="zi"/><text x="202" y="30" class="zl">ZONA DMZ</text>
 <rect x="392" y="8" width="250" height="314" rx="8" class="zt"/><text x="404" y="30" class="zl">IT / data center</text>
 <rect x="654" y="8" width="238" height="314" rx="8" class="zc"/><text x="666" y="30" class="zl">Cloud</text></g>
 <g class="bx"><rect x="24" y="70" width="138" height="44" rx="6"/><text x="93" y="97" text-anchor="middle">Simulated sensors</text>
@@ -257,7 +257,7 @@ doc=f'''<!DOCTYPE html>
 <div class="tile T"><b>{len(R)}</b><span>RFI items</span></div></div>
 <div class="warn"><strong>Before promising anything to the customer</strong>
 <ul><li>The Flink SQL has not yet been validated on the Cloud. Rehearse the day before.</li>
-<li>The ZONA IOT Local, IDMZ and IT zones are logical: everything runs on one Docker network. Only the link to the Cloud is real.</li>
+<li>The ZONA IOT Local, ZONA DMZ and IT zones are logical: everything runs on one Docker network. Only the link to the Cloud is real.</li>
 <li>The local broker is a single node: there is no high-availability demonstration.</li>
 <li>The MQTT → IBM MQ bridge is a custom script. The demo IBM MQ has no MQ Telemetry.</li>
 <li>The MQTT and IBM MQ connectors are commercial (30-day trial).</li></ul></div>
