@@ -14,8 +14,8 @@ ACTS = [
   ("Mostre que o link é iniciado pelo lado local (sem conexão de entrada).",
    "grep -E 'link.mode|connection.mode|bootstrap' ~/iot-mqtt-confluent/cloud-link/source-link.config\ndocker exec broker kafka-cluster-links --bootstrap-server broker:29092 --list",
    "link.mode=SOURCE e connection.mode=OUTBOUND. O link onprem-to-cloud aparece com state ACTIVE."),
-  ("Diga o que o ambiente não faz: sem escrita em OT, zonas só lógicas, broker único.",None,None)],
- "O simulador só publica. Nada escreve de volta no OT. Quem abre a conexão para a nuvem é o cluster local.",""),
+  ("Diga o que o ambiente não faz: sem escrita em ZONA IOT Local, zonas só lógicas, broker único.",None,None)],
+ "O simulador só publica. Nada escreve de volta no ZONA IOT Local. Quem abre a conexão para a nuvem é o cluster local.",""),
 ("a2","Ato 2","Ingestão MQTT e publish/subscribe",8,"Mostrar os dois caminhos e o fan-out para vários consumidores.",
  [("Inicie os sensores em um terminal.",
    "cd ~/iot-mqtt-confluent && .venv/bin/python producer/iot_producer.py --devices 5 --interval 1",
@@ -158,13 +158,13 @@ doc = f'''<!DOCTYPE html>
 <section id="resumo"><h2>Resumo</h2>
 <div class="warn"><strong>Antes de prometer ao cliente</strong>
 <ul><li>O SQL do Flink ainda não foi validado na Cloud. Ensaie na véspera.</li>
-<li>As zonas OT, IDMZ e IT são lógicas: tudo roda em uma rede Docker. Só o link para a Cloud é real.</li>
+<li>As zonas ZONA IOT Local, IDMZ e IT são lógicas: tudo roda em uma rede Docker. Só o link para a Cloud é real.</li>
 <li>O broker local é único: não há demonstração de alta disponibilidade.</li>
 <li>A ponte MQTT → IBM MQ é um script próprio. O IBM MQ da demo não tem MQ Telemetry.</li>
 <li>Os conectores MQTT e IBM MQ são comerciais (trial de 30 dias).</li></ul></div></section>
 
 <section id="arq"><h2>Arquitetura</h2>
-<figure><svg viewBox="0 0 900 330" role="img" aria-label="Fluxo do simulador ao Flink na Cloud, passando por zonas OT, IDMZ, IT e Cloud">
+<figure><svg viewBox="0 0 900 330" role="img" aria-label="Fluxo do simulador ao Flink na Cloud, passando por zonas ZONA IOT Local, IDMZ, IT e Cloud">
 <g class="z"><rect x="8" y="8" width="170" height="314" rx="8" class="zo"/><text x="20" y="30" class="zl">OT</text>
 <rect x="190" y="8" width="190" height="314" rx="8" class="zi"/><text x="202" y="30" class="zl">IDMZ</text>
 <rect x="392" y="8" width="250" height="314" rx="8" class="zt"/><text x="404" y="30" class="zl">IT / data center</text>

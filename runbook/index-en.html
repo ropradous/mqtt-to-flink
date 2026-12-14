@@ -125,14 +125,14 @@ tr:last-child td,tr:last-child th{border-bottom:0}
 </div>
 <div class="warn"><strong>Before promising anything to the customer</strong>
 <ul><li>The Flink SQL has not yet been validated on the Cloud. Rehearse the day before.</li>
-<li>The OT, IDMZ and IT zones are logical: everything runs on one Docker network. Only the link to the Cloud is real.</li>
+<li>The ZONA IOT Local, IDMZ and IT zones are logical: everything runs on one Docker network. Only the link to the Cloud is real.</li>
 <li>The local broker is a single node: there is no high-availability demonstration.</li>
 <li>The MQTT → IBM MQ bridge is a custom script. The demo IBM MQ has no MQ Telemetry.</li>
 <li>The MQTT and IBM MQ connectors are commercial (30-day trial).</li></ul></div>
 <p>Legend: <span class="pill D">Demonstrated</span> appears in the demo with a command or screen. <span class="pill P">Partial</span> appears only in part, with the caveat written down. <span class="pill N">Not covered</span> does not exist in the environment: answer in conversation or on a slide.</p></section>
 
 <section id="arq"><h2>Architecture</h2>
-<figure><svg viewBox="0 0 900 330" role="img" aria-label="Flow from the simulator to Flink in the Cloud, across OT, IDMZ, IT and Cloud zones">
+<figure><svg viewBox="0 0 900 330" role="img" aria-label="Flow from the simulator to Flink in the Cloud, across ZONA IOT Local, IDMZ, IT and Cloud zones">
 <g class="z"><rect x="8" y="8" width="170" height="314" rx="8" class="zo"/><text x="20" y="30" class="zl">OT</text>
 <rect x="190" y="8" width="190" height="314" rx="8" class="zi"/><text x="202" y="30" class="zl">IDMZ</text>
 <rect x="392" y="8" width="250" height="314" rx="8" class="zt"/><text x="404" y="30" class="zl">IT / data center</text>
@@ -174,8 +174,8 @@ docker exec broker kafka-topics --bootstrap-server broker:29092 --create --topic
 <header><span class="tag">Act 1</span><h3>Context: architecture and zones</h3><span class="min">5 min</span></header>
 <p class="goal">Present the design and show that the Cloud cannot reach the local network.</p>
 <ol class="steps"><li><div class="act">Show the diagram in the Architecture section and name the four zones.</div></li><li><div class="act">Show that the link is initiated from the local side (no inbound connection).</div><div class="code"><button class="copy" type="button" aria-label="Copy command">Copy</button><pre><code>grep -E &#x27;link.mode|connection.mode|bootstrap&#x27; ~/iot-mqtt-confluent/cloud-link/source-link.config
-docker exec broker kafka-cluster-links --bootstrap-server broker:29092 --list</code></pre></div><div class="exp"><span>Expected</span> link.mode=SOURCE and connection.mode=OUTBOUND. The onprem-to-cloud link appears with state ACTIVE.</div></li><li><div class="act">State what the environment does not do: no writes to OT, zones are only logical, single broker.</div></li></ol>
-<p class="say"><span>What to say</span> The simulator only publishes. Nothing writes back to OT. The local cluster is the one that opens the connection to the cloud.</p>
+docker exec broker kafka-cluster-links --bootstrap-server broker:29092 --list</code></pre></div><div class="exp"><span>Expected</span> link.mode=SOURCE and connection.mode=OUTBOUND. The onprem-to-cloud link appears with state ACTIVE.</div></li><li><div class="act">State what the environment does not do: no writes to ZONA IOT Local, zones are only logical, single broker.</div></li></ol>
+<p class="say"><span>What to say</span> The simulator only publishes. Nothing writes back to ZONA IOT Local. The local cluster is the one that opens the connection to the cloud.</p>
 </section><section class="actsec" id="a2">
 <header><span class="tag">Act 2</span><h3>MQTT ingestion and publish/subscribe</h3><span class="min">8 min</span></header>
 <p class="goal">Show both paths and the fan-out to several consumers.</p>

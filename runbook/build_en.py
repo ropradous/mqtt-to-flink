@@ -4,10 +4,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 R = [
 (1,"Distributed architecture by zones (OT, IDMZ, IT/DC, cloud)","P","1","Logical zones on a single Docker network; the cloud is real (Confluent Cloud, Azure)."),
-(2,"Read-only mode for critical control systems","P","1","The flow is read/publish only; there is no write path. No access control enforces this on the simulated OT."),
+(2,"Read-only mode for critical control systems","P","1","The flow is read/publish only; there is no write path. No access control enforces this on the simulated ZONA IOT Local."),
 (3,"OT command/write optional, segregated, disabled by default and approved","N","1","Not implemented. Talk track: no write connector to OT was created."),
 (4,"No direct access from corporate consumers to OT","P","1, 2","Consumers read from Kafka, IBM MQ and Cloud, never from the simulator/Mosquitto. No real firewall between zones."),
-(5,"Hybrid deployment (appliance/VM in OT, containers/OpenShift in IDMZ/IT)","P","1, 7","Hybrid on-prem (Docker) + cloud demonstrated. OpenShift is not."),
+(5,"Hybrid deployment (appliance/VM in ZONA IOT Local, containers/OpenShift in IDMZ/IT)","P","1, 7","Hybrid on-prem (Docker) + cloud demonstrated. OpenShift is not."),
 (6,"Incremental expansion by plant, area, line or use case","P","2","Sensors (--devices) and connectors can be added without redesign. Distinct plants are not demonstrated."),
 (7,"Real-time, near-real-time, batch, event and log ingestion, with per-source policy","P","2","Real-time/events only. Batch, logs and per-source frequency policies are not."),
 (8,"Last known value through a controlled cache","P","8","iot_last_value table in Flink on Cloud. Rehearse first: the SQL is not yet validated."),
@@ -70,7 +70,7 @@ R = [
 (65,"Publishing to public, private or hybrid cloud","D","7","On-prem → Confluent Cloud (Azure East US)."),
 (66,"APIM, ADF or equivalents as complementary layers","N","","Not covered."),
 (67,"OpenShift compatible","N","","Cannot be demonstrated. Answer in conversation (Confluent for Kubernetes)."),
-(68,"Default scope: secure read and publish","D","1","No writes to OT."),
+(68,"Default scope: secure read and publish","D","1","No writes to ZONA IOT Local."),
 (69,"Heavy data outside the main bus","N","","Not covered."),
 (70,"Transformation, enrichment and validation during streaming","P","8","Flink (parsing and last value). No enrichment or validation."),
 (71,"Asynchronous or synchronous geo-replication between regions","D","7","Asynchronous Cluster Linking, on-prem → Azure East US."),
@@ -88,8 +88,8 @@ ACTS = [
   ("Show that the link is initiated from the local side (no inbound connection).",
    "grep -E 'link.mode|connection.mode|bootstrap' ~/iot-mqtt-confluent/cloud-link/source-link.config\ndocker exec broker kafka-cluster-links --bootstrap-server broker:29092 --list",
    "link.mode=SOURCE and connection.mode=OUTBOUND. The onprem-to-cloud link appears with state ACTIVE."),
-  ("State what the environment does not do: no writes to OT, zones are only logical, single broker.",None,None)],
- "The simulator only publishes. Nothing writes back to OT. The local cluster is the one that opens the connection to the cloud."),
+  ("State what the environment does not do: no writes to ZONA IOT Local, zones are only logical, single broker.",None,None)],
+ "The simulator only publishes. Nothing writes back to ZONA IOT Local. The local cluster is the one that opens the connection to the cloud."),
 ("a2","Act 2","MQTT ingestion and publish/subscribe",8,"Show both paths and the fan-out to several consumers.",
  [("Start the sensors in a terminal.",
    "cd ~/iot-mqtt-confluent && .venv/bin/python producer/iot_producer.py --devices 5 --interval 1",
@@ -212,7 +212,7 @@ css=open(os.path.join(HERE,"style.css")).read()
 js=open(os.path.join(HERE,"app.js")).read()
 
 # o diagrama é reaproveitado do build.py (mesmos rótulos, traduzidos abaixo)
-svg='''<svg viewBox="0 0 900 330" role="img" aria-label="Flow from the simulator to Flink in the Cloud, across OT, IDMZ, IT and Cloud zones">
+svg='''<svg viewBox="0 0 900 330" role="img" aria-label="Flow from the simulator to Flink in the Cloud, across ZONA IOT Local, IDMZ, IT and Cloud zones">
 <g class="z"><rect x="8" y="8" width="170" height="314" rx="8" class="zo"/><text x="20" y="30" class="zl">OT</text>
 <rect x="190" y="8" width="190" height="314" rx="8" class="zi"/><text x="202" y="30" class="zl">IDMZ</text>
 <rect x="392" y="8" width="250" height="314" rx="8" class="zt"/><text x="404" y="30" class="zl">IT / data center</text>
@@ -257,7 +257,7 @@ doc=f'''<!DOCTYPE html>
 <div class="tile T"><b>{len(R)}</b><span>RFI items</span></div></div>
 <div class="warn"><strong>Before promising anything to the customer</strong>
 <ul><li>The Flink SQL has not yet been validated on the Cloud. Rehearse the day before.</li>
-<li>The OT, IDMZ and IT zones are logical: everything runs on one Docker network. Only the link to the Cloud is real.</li>
+<li>The ZONA IOT Local, IDMZ and IT zones are logical: everything runs on one Docker network. Only the link to the Cloud is real.</li>
 <li>The local broker is a single node: there is no high-availability demonstration.</li>
 <li>The MQTT → IBM MQ bridge is a custom script. The demo IBM MQ has no MQ Telemetry.</li>
 <li>The MQTT and IBM MQ connectors are commercial (30-day trial).</li></ul></div>
