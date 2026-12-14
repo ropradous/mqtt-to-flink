@@ -3,7 +3,7 @@ E = html.escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 R = [
-(1,"Distributed architecture by zones (OT, ZONA DMZ, IT/DC, cloud)","P","1","Logical zones on a single Docker network; the cloud is real (Confluent Cloud, Azure)."),
+(1,"Distributed architecture by zones (OT, ZONA DMZ, ZONA DE CLOUD/DC, cloud)","P","1","Logical zones on a single Docker network; the cloud is real (Confluent Cloud, Azure)."),
 (2,"Read-only mode for critical control systems","P","1","The flow is read/publish only; there is no write path. No access control enforces this on the simulated ZONA IOT Local."),
 (3,"OT command/write optional, segregated, disabled by default and approved","N","1","Not implemented. Talk track: no write connector to OT was created."),
 (4,"No direct access from corporate consumers to OT","P","1, 2","Consumers read from Kafka, IBM MQ and Cloud, never from the simulator/Mosquitto. No real firewall between zones."),
