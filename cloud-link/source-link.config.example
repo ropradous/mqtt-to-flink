@@ -1,0 +1,9 @@
+# Lado ON-PREM (source-initiated, OUTBOUND): o broker local abre a conexão para o Confluent Cloud
+link.mode=SOURCE
+connection.mode=OUTBOUND
+bootstrap.servers=pkc-XXXXX.eastus.azure.confluent.cloud:9092
+security.protocol=SASL_SSL
+sasl.mechanism=PLAIN
+sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="<API_KEY>" password="<API_SECRET>";
+local.security.protocol=PLAINTEXT
+local.listener.name=PLAINTEXT

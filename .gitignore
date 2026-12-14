@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# credenciais reais / real credentials (use o .example)
+cloud-link/source-link.config
