@@ -127,11 +127,6 @@ total_min = sum(a[3] for a in ACTS)
 prep_html = f'<ol class="steps">{"".join(step_html(i,s) for i,s in enumerate(PREP))}</ol>'
 planb_html = "".join(f'<div class="pb"><strong>{E(a)}</strong><p>{E(b)}</p></div>' for a,b in PLANB)
 
-rows = ""
-for n, t, s, a, o in R:
-    acts = ", ".join(f'<a href="#a{x.strip()}">{x.strip()}</a>' for x in a.split(",") if x.strip()) or "—"
-    rows += f'<tr id="r{n}" data-s="{s}"><td class="n">{n}</td><td>{E(t)}</td><td><span class="pill {s}">{LAB[s]}</span></td><td class="at">{acts}</td><td class="ob">{E(o)}</td></tr>\n'
-
 import base64, os
 LOGO=""
 for ext,mime in (("svg","image/svg+xml"),("png","image/png"),("jpg","image/jpeg")):
@@ -145,7 +140,7 @@ doc = f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Runbook Demo IoT</title>
-<meta name="claude:search" content="Roteiro operacional de uma demonstração de dados IoT: sensores simulados publicam via MQTT, passam por Mosquitto, IBM MQ e Confluent Platform, e replicam para a Confluent Cloud com Flink. Traz preparação, nove atos com comandos e resultados esperados, plano B e uma tabela de-para com 75 requisitos de um RFI. Também chamado de playbook de demo ou guia do apresentador.">
+<meta name="claude:search" content="Roteiro operacional de uma demonstração de dados IoT: sensores simulados publicam via MQTT, passam por Mosquitto, IBM MQ e Confluent Platform, e replicam para a Confluent Cloud com Flink. Traz preparação, nove atos com comandos e resultados esperados, e plano B. Também chamado de playbook de demo ou guia do apresentador.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>{css}</style></head><body>
@@ -153,7 +148,7 @@ doc = f'''<!DOCTYPE html>
 <nav class="toc" aria-label="Seções"><strong>Runbook</strong>
 <a href="#resumo">Resumo</a><a href="#arq">Arquitetura</a><a href="#vars">Endereços e acessos</a><a href="#prep">Preparação</a>
 {"".join(f'<a href="#{a[0]}">{a[1]}: {E(a[2])}</a>' for a in ACTS)}
-<a href="#planb">Plano B</a><a href="#depara">De-para RFI</a></nav>
+<a href="#planb">Plano B</a></nav>
 <main>
 <header class="top">{LOGO}<h1>Runbook da demo IoT</h1>
 <p class="lede">MQTT chega direto ao Confluent Platform e, por outro caminho, passa pelo IBM MQ antes de virar tópico. Os dois replicam para a Confluent Cloud, onde o Flink calcula o último valor por sensor.</p>
@@ -161,18 +156,12 @@ doc = f'''<!DOCTYPE html>
 <p class="meta">Para quem apresenta · {total_min} min de roteiro, mais 30 min de preparação · Ambiente local em Docker e Confluent Cloud (Azure East US)</p></header>
 
 <section id="resumo"><h2>Resumo</h2>
-<div class="sum">
-<div class="tile D"><b>{CNT["D"]}</b><span>Demonstrado</span></div>
-<div class="tile P"><b>{CNT["P"]}</b><span>Parcial</span></div>
-<div class="tile N"><b>{CNT["N"]}</b><span>Não coberto</span></div>
-<div class="tile T"><b>{len(R)}</b><span>Itens do RFI</span></div></div>
 <div class="warn"><strong>Antes de prometer ao cliente</strong>
 <ul><li>O SQL do Flink ainda não foi validado na Cloud. Ensaie na véspera.</li>
 <li>As zonas OT, IDMZ e IT são lógicas: tudo roda em uma rede Docker. Só o link para a Cloud é real.</li>
 <li>O broker local é único: não há demonstração de alta disponibilidade.</li>
 <li>A ponte MQTT → IBM MQ é um script próprio. O IBM MQ da demo não tem MQ Telemetry.</li>
-<li>Os conectores MQTT e IBM MQ são comerciais (trial de 30 dias).</li></ul></div>
-<p>Legenda: <span class="pill D">Demonstrado</span> aparece na demo com comando ou tela. <span class="pill P">Parcial</span> aparece só em parte, com a ressalva escrita. <span class="pill N">Não coberto</span> não existe no ambiente: responda em conversa ou slide.</p></section>
+<li>Os conectores MQTT e IBM MQ são comerciais (trial de 30 dias).</li></ul></div></section>
 
 <section id="arq"><h2>Arquitetura</h2>
 <figure><svg viewBox="0 0 900 330" role="img" aria-label="Fluxo do simulador ao Flink na Cloud, passando por zonas OT, IDMZ, IT e Cloud">
@@ -213,17 +202,6 @@ doc = f'''<!DOCTYPE html>
 {acts_html}
 
 <section id="planb"><h2>Plano B</h2><div class="pbs">{planb_html}</div></section>
-
-<section id="depara"><h2>De-para com o RFI</h2>
-<p>Cada linha é um requisito do RFI, na ordem da lista. A coluna Ato aponta onde mostrar. Clique no número do ato para ir ao roteiro.</p>
-<div class="filters" role="group" aria-label="Filtrar por status">
-<button type="button" class="chip on" data-f="all">Todos ({len(R)})</button>
-<button type="button" class="chip" data-f="D">Demonstrado ({CNT["D"]})</button>
-<button type="button" class="chip" data-f="P">Parcial ({CNT["P"]})</button>
-<button type="button" class="chip" data-f="N">Não coberto ({CNT["N"]})</button></div>
-<div class="tw"><table class="rfi"><thead><tr><th>#</th><th>Requisito</th><th>Status</th><th>Ato</th><th>Como aparece, ou por que não</th></tr></thead>
-<tbody>
-{rows}</tbody></table></div></section>
 </main></div>
 <script>{js}</script></body></html>'''
 open(__file__.replace("build.py","index.html"),"w").write(doc)
